@@ -1,0 +1,486 @@
+/* --- GERAL & RESET --- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+strong {
+    color: #4dabf7; /* Um azul mais claro para destaque */
+}
+
+
+/* --- CABEÇALHO (MENU) --- */
+#menu {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 10%;
+    width: 100%;
+    height: 80px;
+    background-color: #ffffff;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #003D7A; /* Azul corporativo Honda */
+}
+
+#menu .itens {
+    display: flex;
+    gap: 35px;
+}
+
+#menu a {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #495057;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+#menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: #003D7A;
+    transition: width 0.3s ease;
+}
+
+#menu a:hover {
+    color: #003D7A;
+}
+
+#menu a:hover::after {
+    width: 100%;
+}
+
+
+/* --- SEÇÃO HERO (BANNER PRINCIPAL COM VÍDEO) --- */
+#bg {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 70vh;
+    width: 100%;
+    overflow: hidden;
+    color: #ffffff;
+}
+
+#bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, rgba(0, 20, 40, 0.75), rgba(0, 20, 40, 0.6));
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+}
+
+.hero-content h2 {
+    font-size: 3rem;
+    font-weight: 600;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    font-weight: 300;
+    margin-top: 10px;
+}
+
+.video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.video-background iframe {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100vw;
+    height: 56.25vw;
+    min-height: 100vh;
+    min-width: 177.77vh;
+    transform: translate(-50%, -50%);
+}
+
+
+/* --- SEÇÃO DE VEÍCULOS E TÍTULO --- */
+.vehicle-section {
+    width: 100%;
+    padding: 30px 0; /* Espaçamento entre as seções de carros */
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #343a40;
+    padding: 0 10%; /* Alinha o título com o grid dos cards */
+    text-align: left; /* Alinha o texto à esquerda */
+}
+
+
+/* --- CONTAINER DE CARROS --- */
+.car-grid-container {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 0 10%;
+    flex-wrap: wrap;
+}
+
+.car-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    width: 380px;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.car-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+}
+
+.card-image {
+    width: 100%;
+    height: 220px;
+    background-color: #f1f3f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card-image img {
+    max-width: 90%;
+    height: auto;
+    transition: transform 0.3s ease;
+}
+
+.car-card:hover .card-image img {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 25px;
+    text-align: center;
+}
+
+.car-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.car-price {
+    font-size: 1.1rem;
+    color: #495057;
+    margin-bottom: 20px;
+}
+
+.car-price strong {
+    font-weight: 600;
+    font-size: 1.4rem;
+    color: #212529;
+}
+
+.buy-button {
+    background-color: #003D7A;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 24px;
+    width: 100%;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.buy-button:hover {
+    background-color: #002c5a;
+}
+
+
+/* --- SELETOR DE CORES --- */
+.color-selector {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.color-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #dee2e6;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.color-dot:hover {
+    transform: scale(1.1);
+}
+
+.color-dot.active {
+    border-color: #003D7A;
+}
+
+.color-dot.white { background-color: #f1f3f5; }
+.color-dot.black { background-color: #212529; }
+.color-dot.silver { background-color: #ced4da; }
+.color-dot.blue { background-color: #339af0; }
+
+
+/* --- ESTILOS DA PÁGINA DE DETALHES --- */
+.details-container {
+    display: flex;
+    gap: 50px;
+    padding: 60px 10%;
+    background-color: #fff;
+    max-width: 1400px;
+    margin: 40px auto;
+    border-radius: 12px;
+    padding-bottom: 120px; /* Evita que o footer seja sobreposto pelo banner fixo */
+}
+
+.details-gallery {
+    flex: 1;
+    max-width: 60%;
+}
+
+.main-image-container {
+    background-color: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #e9ecef;
+}
+
+.main-image-container img {
+    width: 100%;
+    height: auto;
+}
+
+.details-gallery .color-selector {
+    justify-content: flex-start;
+    margin-top: 20px;
+}
+
+.details-info {
+    flex: 1;
+    max-width: 40%;
+}
+
+.details-info .car-title {
+    text-align: left;
+    font-size: 2.8rem;
+}
+
+.details-info .car-price {
+    text-align: left;
+    margin: 10px 0 25px 0;
+}
+
+.details-description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #495057;
+    margin-bottom: 30px;
+}
+
+.specs-title {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e9ecef;
+    padding-bottom: 10px;
+}
+
+.specs-list {
+    list-style: none;
+    margin-bottom: 30px;
+}
+
+.specs-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #f1f3f5;
+}
+
+.specs-list li span:first-child {
+    font-weight: 500;
+    color: #495057;
+}
+
+.specs-list li span:last-child {
+    font-weight: 400;
+}
+
+
+/* --- FAIXA INFERIOR FIXA --- */
+.bottom-banner {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: #ffffff;
+    border-top: 1px solid #dee2e6;
+    box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 10%;
+    z-index: 1000;
+}
+
+.banner-info .car-title {
+    font-size: 1.5rem;
+    margin: 0;
+}
+
+.banner-info .car-price {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.banner-button {
+    background-color: #28a745;
+    color: #fff;
+    padding: 15px 30px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+}
+.banner-button:hover {
+    background-color: #218838;
+}
+
+
+/* --- ESTILOS DO RODAPÉ MODERNO (MODIFICADO) --- */
+footer {
+    background-color: #f8f9fa; /* Branco gelo */
+    color: #495057; /* Texto mais escuro */
+    padding-top: 60px;
+    border-top: 1px solid #dee2e6; /* Adiciona uma borda superior para separar do conteúdo */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 10%;
+    margin-bottom: 40px;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 220px;
+}
+
+.footer-section h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #212529; /* Título da seção mais escuro */
+    margin-bottom: 20px;
+}
+
+.logo-footer {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #003D7A; /* Cor da logo igual ao header */
+    margin-bottom: 15px;
+}
+
+.footer-section p {
+    line-height: 1.6;
+}
+
+.footer-section.links ul {
+    list-style: none;
+}
+
+.footer-section.links ul li a {
+    color: #495057;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-section.links ul li a:hover {
+    color: #212529;
+    padding-left: 5px;
+}
+
+.footer-bottom {
+    border-top: 1px solid #dee2e6; /* Borda mais clara */
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-size: 0.9rem;
+}
+
+.developer-credit {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.developer-credit span {
+    font-size: 1.1rem; /* Texto "Desenvolvido por" maior */
+    color: #212529;
+}
+
+.developer-credit a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.developer-credit img {
+    height: 30px;
+    filter: none; /* Remove o filtro da imagem */
+    transition: transform 0.3s ease;
+}
+
+.developer-credit a:hover img {
+    transform: scale(1.05); /* Efeito hover na logo */
+}
